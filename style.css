@@ -1,0 +1,266 @@
+/* Importar una fuente moderna (opcional, pero se ve bien) */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+/* --- Definición de tu paleta de colores --- */
+:root {
+    --color-bg: #2A5784;       /* Azul oscuro (Fondo) */
+    --color-panel: #2B4A6F;   /* Azul más oscuro (Paneles/Botones) */
+    --color-text: #FFFFFF;    /* Blanco (Texto principal) */
+    --color-accent: #EAF4FF;  /* Blanco/Azul claro (Acentos) */
+    --color-win: #4CAF50;    /* Verde (Botón Iniciar) */
+    --color-lose: #f44336;   /* Rojo (Botón Limpiar) */
+    --color-shaft: #1a1a1a;  /* Negro (Hueco del elevador) */
+}
+
+/* --- Estilos Generales --- */
+body {
+    font-family: 'Poppins', sans-serif;
+    text-align: center;
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    margin: 0;
+    padding: 20px;
+}
+
+h1 {
+    font-weight: 600;
+    font-size: 2.5em;
+    margin-bottom: 20px;
+}
+
+h2 {
+    font-weight: 400;
+    font-size: 1.8em;
+    border-bottom: 2px solid var(--color-accent);
+    padding-bottom: 5px;
+    margin-bottom: 20px;
+}
+
+h3 {
+    font-weight: 300;
+    font-size: 1.2em;
+    margin: 0;
+}
+
+/* --- NUEVO LAYOUT DE 3 COLUMNAS --- */
+#main-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    width: 95%;
+    max-width: 1400px;
+    margin: 20px auto;
+    gap: 20px;
+}
+
+#left-panel, #right-panel {
+    flex: 1; /* Ocupan 1 parte del espacio */
+    background-color: var(--color-panel);
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+
+#middle-panel {
+    flex: 2; /* Ocupa 2 partes (más grande) */
+    display: flex;
+    justify-content: center;
+}
+
+/* --- ESTILOS DE COMPONENTES (Tu Paleta) --- */
+
+/* Controles superiores (Display y botones) */
+#controles-superiores {
+    max-width: 800px;
+    margin: 10px auto;
+    padding: 20px;
+    background-color: var(--color-panel);
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+
+#displayPalabra {
+    min-height: 30px;
+    padding: 15px;
+    margin: 10px auto;
+    background-color: var(--color-accent); /* Fondo claro */
+    color: var(--color-bg); /* Texto oscuro */
+    border: 1px solid #aaa;
+    border-radius: 4px;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 1.2em;
+    font-weight: 600;
+    box-shadow: inset 0 0 5px rgba(0,0,0,0.1);
+}
+
+.botones-control {
+    margin-top: 15px;
+}
+
+#btnIniciar, #btnLimpiar {
+    color: white;
+    padding: 12px 25px;
+    font-size: 16px;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+    border-radius: 8px;
+    margin: 5px;
+    transition: transform 0.1s, box-shadow 0.2s;
+}
+#btnIniciar { background-color: var(--color-win); }
+#btnLimpiar { background-color: var(--color-lose); }
+
+#btnIniciar:hover, #btnLimpiar:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+}
+
+/* Panel Izquierdo (Estado) */
+#estado-actual-display {
+    font-size: 4em; /* ¡Grande y claro! */
+    font-weight: 700;
+    color: var(--color-accent);
+    background-color: rgba(0,0,0,0.2);
+    padding: 40px;
+    border-radius: 10px;
+    line-height: 1;
+}
+
+/* Panel Derecho (Alfabeto) */
+#alfabeto {
+    display: flex;
+    flex-direction: column; /* Botones uno encima de otro */
+    gap: 15px;
+}
+
+#alfabeto button {
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    border: 2px solid var(--color-accent);
+    padding: 15px;
+    cursor: pointer;
+    font-size: 1.1em;
+    font-family: 'Poppins', sans-serif;
+    border-radius: 8px;
+    transition: all 0.2s ease;
+}
+
+#alfabeto button:hover {
+    background-color: var(--color-accent);
+    color: var(--color-bg);
+    transform: scale(1.03);
+}
+
+
+/* --- ESTILOS DEL ELEVADOR (Sin cambios, solo el hueco) --- */
+.eje-elevador {
+    width: 225px;
+    height: 450px;
+    background-color: var(--color-shaft); /* Usamos el color de hueco */
+    border: 2px solid #000;
+    position: relative;
+    box-shadow: inset 0 0 15px rgba(0,0,0,0.6);
+    border-radius: 4px;
+}
+
+#elevador {
+    width: 195px;
+    height: 210px;
+    background: linear-gradient(to right, #b0b0b0, #dcdcdc, #b0b0b0);
+    border: 1px solid #777;
+    position: absolute;
+    left: 15px;
+    transition: top 2s ease-in-out; /* Velocidad (2 seg) */
+    box-shadow: 0 0 5px rgba(0,0,0,0.3);
+    border-radius: 2px;
+}
+
+#imagen-interior {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    object-fit: cover;
+    z-index: 1;
+}
+
+.puerta {
+    position: absolute;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(to right, #c9c9c9, #f0f0f0, #c9c9c9);
+    transition: transform 0.5s ease;
+    z-index: 2; /* Puertas encima de la imagen */
+}
+#puerta-izq { left: 0; border-right: 1px solid #777; }
+#puerta-der { right: 0; border-left: 1px solid #777; }
+
+/* Clases de Estado (Sin cambios) */
+.piso1 { top: 225px; }
+.piso2 { top: 15px; }
+.puertas-cerradas #puerta-izq { transform: translateX(0%); }
+.puertas-cerradas #puerta-der { transform: translateX(0%); }
+.puertas-abiertas #puerta-izq { transform: translateX(-100%); }
+.puertas-abiertas #puerta-der { transform: translateX(100%); }
+
+/* --- PANTALLAS DE VICTORIA/DERROTA (Sin cambios) --- */
+/* (Aquí va todo tu CSS para .oculto, #overlay, .mensaje-final, etc.) */
+/* ... (Pega el resto de tu CSS anterior aquí) ... */
+
+.oculto { display: none !important; }
+#overlay {
+    position: fixed; top: 0; left: 0;
+    width: 100%; height: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    backdrop-filter: blur(5px);
+    transition: opacity 0.3s ease;
+}
+.mensaje-final {
+    background-color: #fff;
+    padding: 30px 50px;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.4);
+    text-align: center;
+    max-width: 700px;
+    width: 90%;
+    max-height: 90vh;
+    overflow-y: auto;
+    transform: translateY(20px);
+    opacity: 0;
+    animation: fadeInSlideUp 0.5s forwards;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+@keyframes fadeInSlideUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+.mensaje-final p {
+    font-size: 24px; font-weight: bold; color: #333; margin-bottom: 15px;
+}
+.mensaje-final .estado-final {
+    font-size: 18px; color: #666; margin-bottom: 25px;
+}
+.imagen-resultado {
+    max-width: 80%; height: auto; margin-bottom: 20px;
+    display: block; margin-left: auto; margin-right: auto;
+}
+.mensaje-final .btn-ocultar {
+    background-color: #007bff; color: white; border: none;
+    padding: 12px 25px; font-size: 18px; border-radius: 5px;
+    cursor: pointer; transition: background-color 0.2s, transform 0.1s;
+}
+.mensaje-final .btn-ocultar:hover {
+    background-color: #0056b3; transform: scale(1.03);
+}
+#pantalla-victoria { border: 3px solid var(--color-win); }
+#pantalla-victoria p { color: var(--color-win); }
+#pantalla-derrota { border: 3px solid var(--color-lose); }
+#pantalla-derrota p { color: var(--color-lose); }

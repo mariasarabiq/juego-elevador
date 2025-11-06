@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Automata Elevador</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <audio id="audio-motor" src="musica.mp3" preload="auto"></audio>
+    <audio id="audio-puerta" src="sonido_puerta.wav" preload="auto"></audio>
+    <audio id="audio-victoria" src="victoria.mp3" preload="auto"></audio>
+    <audio id="audio-derrota" src="derrota.mp3" preload="auto"></audio>
+
+    <h1>Q-Trío: Ascenso o Error</h1>
+
+    <div id="controles-superiores">
+        <h3>Palabra de entrada:</h3>
+        <div id="displayPalabra"></div>
+        <div class="botones-control">
+            <button id="btnIniciar">INICIAR</button>
+            <button id="btnLimpiar">LIMPIAR</button>
+        </div>
+    </div>
+
+    <div id="main-content">
+        
+        <div id="left-panel">
+            <h2>Estado actual</h2>
+            <div id="estado-actual-display">
+                q0
+            </div>
+        </div>
+
+        <div id="middle-panel">
+            <div class="eje-elevador">
+                <div id="elevador" class="piso1 puertas-abiertas">
+                    <img id="imagen-interior" src="muchachas.png" alt="Interior del elevador">
+                    <div class="puerta" id="puerta-izq"></div>
+                    <div class="puerta" id="puerta-der"></div>
+                </div>
+            </div>
+        </div>
+
+        <div id="right-panel">
+            <h2>Σ Alfabeto</h2>
+            <div id="alfabeto">
+                <button id="btnPiso1">Piso 1</button>
+                <button id="btnPiso2">Piso 2</button>
+                <button id="btnAbrir">Abrir Puerta</button>
+                <button id="btnCerrar">Cerrar Puerta</button>
+            </div>
+        </div>
+
+    </div>
+
+    <div id="overlay" class="oculto">
+
+    <div id="pantalla-victoria" class="mensaje-final oculto">
+        <p>¡PALABRA ACEPTADA!</p>
+        <p class="estado-final">Estado final: q3 (Piso 2, Puertas Abiertas)</p>
+
+        <img class="imagen-resultado" src="ganaste.png" alt="Ganaste">
+
+        <button class="btn-ocultar">Continuar</button>
+    </div>
+
+    <div id="pantalla-derrota" class="mensaje-final oculto">
+        <p>PALABRA NO ACEPTADA</p>
+
+        <p class="estado-final">Estado final: <span id="estado-derrota-info">q?</span></p>
+
+        <img class="imagen-resultado" src="perdiste.png" alt="Perdiste">
+
+        <button class="btn-ocultar">Continuar</button>
+    </div>
+
+</div>
+
+    <script src="app.js"></script>
+</body>
+</html>
